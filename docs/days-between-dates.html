@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Count calendar days, weekdays and weekends between dates. Include or exclude the start date. Free and private."><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Days Between Dates Calculator | ToolKitz</title><link rel="canonical" href="https://adilbhatofficial.github.io/catalog-photo-preflight/days-between-dates.html"><link rel="stylesheet" href="./toolkitz.css"><style>.date-panel{margin-block:20px}.date-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:16px}.date-inputs label{display:block;font-weight:700}.date-inputs input{display:block;box-sizing:border-box;width:100%;min-height:44px;padding:8px;border:1px solid #aaa7b6;border-radius:8px;background:#fff;color:#241e3d;font:inherit}.date-option{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:8px}.date-panel button{min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:#392b78;color:white;font:inherit;font-weight:700;cursor:pointer}.date-panel :focus-visible{outline:3px solid #7153d3;outline-offset:3px}.date-result{padding:12px;background:#f1ecff;color:#281e50;border-radius:8px;font-weight:700}</style></head><body>
+<nav class="tk-nav" aria-label="Main navigation"><a class="tk-mark" href="./"><i><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><path d="M17 14v7m-3.5-3.5h7"/></svg></i>ToolKitz</a><div class="tk-navlinks"><a href="./#tools">Tools</a><a href="./shopify-profit-and-break-even-roas-guide.html">Guide</a><a href="https://github.com/adilbhatofficial/catalog-photo-preflight">GitHub source</a></div></nav>
+<header><h1>Days Between Dates Calculator</h1><p>Count calendar days, weekdays and weekend days for a trip or project. Nothing is uploaded.</p></header><main><section class="panel date-panel" aria-labelledby="date-heading"><h2 id="date-heading">Choose a date range</h2><form id="date-form" aria-describedby="date-rule"><div class="date-inputs"><div><label for="date-start">Start date</label><input id="date-start" name="start" type="date" min="0001-01-01" max="9999-12-31" value="2027-01-08" required></div><div><label for="date-end">End date</label><input id="date-end" name="end" type="date" min="0001-01-01" max="9999-12-31" value="2027-01-11" required></div></div><label class="date-option"><input name="include" type="checkbox"> Count the start date too</label><p id="date-rule">By default, counting starts the day after the start date and includes the end date. Weekdays are Monday through Friday; public holidays are not removed.</p><button type="submit">Calculate days</button></form><p id="date-result" class="date-result" role="status" aria-atomic="true">Select Calculate days to see the result.</p></section><section class="panel date-panel"><h2>Example: Friday to Monday</h2><p>January 8 to 11, 2027 covers 3 calendar days: Saturday, Sunday and Monday. That’s 1 weekday and 2 weekend days. Include Friday to count 4 days total, with 2 weekdays.</p></section></main><script>
+const ms=86400000;
+function day(s){
+ if(!/^\d{4}-\d\d-\d\d$/.test(s)||s.startsWith('0000')) throw Error('Enter valid dates from year 0001 to 9999.');
+ const d=new Date(s+'T00:00:00Z');
+ if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==s) throw Error('Enter valid calendar dates.');
+ return d;
+}
+function count(start,end,include){
+ const a=day(start),b=day(end);
+ if(b<a) throw Error('The end date must be on or after the start date.');
+ const total=(b-a)/ms+(include?1:0), first=(a.getUTCDay()+(include?0:1))%7;
+ let weekdays=Math.floor(total/7)*5;
+ for(let i=0;i<total%7;i++){const k=(first+i)%7;if(k>0&&k<6) weekdays++;}
+ return [total,weekdays,total-weekdays];
+}
+const form=document.getElementById('date-form'), out=document.getElementById('date-result');
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ try{
+  const [days,weekdays,weekend]=count(form.elements.start.value,form.elements.end.value,form.elements.include.checked).map(v=>v.toLocaleString('en'));
+  const units=(n,word)=>n+' '+word+(n==='1'?'':'s');
+  out.textContent=units(days,'calendar day')+' · '+units(weekdays,'weekday')+' · '+units(weekend,'weekend day');
+ }catch(e){out.textContent=e.message;}
+});
+form.addEventListener('input',()=>{out.textContent='Select Calculate days to update the result.';});
+</script></body></html>
