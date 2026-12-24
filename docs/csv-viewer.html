@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Open or paste a UTF-8 CSV, TSV or semicolon-delimited file and preview it as a table. Spot uneven rows without uploading your data.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CSV Viewer: Preview CSV and TSV Files | ToolKitz</title>
+<link rel="canonical" href="https://adilbhatofficial.github.io/catalog-photo-preflight/csv-viewer.html">
+<link rel="stylesheet" href="./toolkitz.css"><link rel="stylesheet" href="./csv-viewer.css">
+<script defer src="./csv-viewer.js"></script></head><body>
+<nav class="tk-nav" aria-label="Main navigation"><a class="tk-mark" href="./"><i><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><path d="M17 14v7m-3.5-3.5h7"/></svg></i>ToolKitz</a><div class="tk-navlinks"><a href="./#tools">Tools</a><a href="./shopify-profit-and-break-even-roas-guide.html">Guide</a><a href="https://github.com/adilbhatofficial/catalog-photo-preflight">GitHub source</a></div></nav>
+<header><h1>CSV Viewer</h1><p>Preview a CSV or TSV as a table and spot rows with missing or extra fields. Files stay in this browser.</p></header>
+<main>
+<section class="panel csv-panel" aria-labelledby="csv-heading"><h2 id="csv-heading">Open a file or paste text</h2>
+<form id="csv-form">
+<label for="csv-file">Choose a CSV, TSV or text file (UTF-8)</label>
+<input id="csv-file" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain">
+<label for="csv-source">Delimited text</label>
+<textarea id="csv-source" rows="6" maxlength="1000000" spellcheck="false" autocomplete="off" placeholder="Paste your CSV here"></textarea>
+<div class="csv-options"><label for="csv-separator">Separator</label><select id="csv-separator">
+<option value=",">Comma</option><option value="tab">Tab</option><option value=";">Semicolon</option></select>
+<label><input type="checkbox" id="csv-header" checked> First row contains column names</label></div>
+<div class="csv-actions"><button type="submit" id="csv-preview">Preview table</button><button type="button" id="csv-example">Load example</button></div>
+</form>
+<p id="csv-status" role="status" aria-atomic="true">Maximum: 1 MB, 20,000 records and 100 fields per record. The table shows up to 100 data rows.</p>
+<div id="csv-wrap" class="csv-wrap" role="region" aria-label="CSV preview, scrollable" tabindex="0" hidden>
+<table id="csv-table"><caption>Data preview</caption><thead></thead><tbody></tbody></table></div>
+<noscript><p>Enable JavaScript to preview a file locally.</p></noscript>
+</section>
+<section class="panel csv-panel"><h2>Example: check a product export</h2>
+<p>In the example, <code>00017</code> keeps its leading zeroes and <code>"Mug, blue"</code> stays in one cell. The final product row has no stock field, so the viewer flags row 4, counting the header as row 1.</p>
+<p>The viewer displays cells as text, including anything that looks like a formula. It doesn't edit or re-export the file.</p></section>
+</main></body></html>

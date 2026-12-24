@@ -1,0 +1,19 @@
+.csv-panel{margin-block:20px;padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:16px;background:#fff}
+.csv-panel form>label{display:block;margin:10px 0 5px;font-weight:700}
+.csv-panel textarea,.csv-panel select,.csv-panel button,.csv-panel input[type=file]{font:inherit;color:inherit;min-height:44px}
+.csv-panel input[type=file]{display:block;max-width:100%}
+.csv-panel textarea{display:block;width:100%;resize:vertical;padding:10px;border:1px solid #88849a;border-radius:8px}
+.csv-options,.csv-actions{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px}
+.csv-panel select,.csv-panel button{padding:8px 12px;border:1px solid #88849a;border-radius:8px;background:#fff}
+.csv-panel button{cursor:pointer;font-weight:700}
+.csv-panel button[type=submit]{border-color:var(--accent);background:var(--accent);color:#fff}
+.csv-panel :focus-visible{outline:3px solid #7153d3;outline-offset:3px}
+#csv-status{padding:12px;border-radius:8px;background:#f0ecff;color:#281e50}
+#csv-status[data-error=true]{background:#fff3e6;color:#672c16}
+.csv-wrap{max-height:30rem;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.csv-wrap table{border-collapse:collapse;min-width:100%}
+.csv-wrap caption{text-align:left;font-weight:700;padding:8px 10px}
+.csv-wrap th,.csv-wrap td{padding:7px 10px;border:1px solid var(--line);min-width:6rem;max-width:22rem;text-align:left;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}
+.csv-wrap thead th{background:#f2effa;position:sticky;top:0}
+.csv-wrap tbody th{background:#fbfaf8}
+.csv-wrap td.csv-missing{background:#fff3e6;color:#672c16}
