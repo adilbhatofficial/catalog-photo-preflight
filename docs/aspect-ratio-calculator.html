@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Reduce an image or video aspect ratio and calculate the missing width or height without stretching. Includes a worked pixel example.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Aspect Ratio Calculator: Resize Without Stretching | ToolKitz</title>
+<link rel="canonical" href="https://adilbhatofficial.github.io/catalog-photo-preflight/aspect-ratio-calculator.html"><link rel="stylesheet" href="./toolkitz.css">
+<script defer src="./aspect-ratio-calculator.js"></script></head><body>
+<nav class="tk-nav" aria-label="Main navigation"><a class="tk-mark" href="./"><i><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><path d="M17 14v7m-3.5-3.5h7"/></svg></i>ToolKitz</a><div class="tk-navlinks"><a href="./#tools">Tools</a><a href="./shopify-profit-and-break-even-roas-guide.html">Guide</a><a href="https://github.com/adilbhatofficial/catalog-photo-preflight">GitHub source</a></div></nav>
+<header><h1>Aspect Ratio Calculator</h1><p>Find an image or video's ratio and calculate new dimensions without stretching it. No file needed.</p></header>
+<main><section class="panel" aria-labelledby="dimensions"><h2 id="dimensions">Enter your dimensions</h2>
+<form id="ratio-form">
+<label for="original-width">Original width (px)</label><input id="original-width" type="number" required min="1" max="1000000" step="1" value="1920">
+<label for="original-height">Original height (px)</label><input id="original-height" type="number" required min="1" max="1000000" step="1" value="1080">
+<label for="target-side">Dimension to set</label><select id="target-side"><option value="width">New width</option><option value="height">New height</option></select>
+<label for="target-size">New size for that dimension (px)</label><input id="target-size" type="number" required min="1" max="1000000" step="1" value="1280">
+<p><button type="submit">Calculate dimensions</button></p></form>
+<p id="ratio-result" role="status" aria-atomic="true"></p><noscript>Enable JavaScript to calculate dimensions.</noscript></section>
+<section class="panel"><h2>Worked example</h2><p>A 1920 × 1080 clip is 16:9. Set its width to 1280 px and the matching height is 720 px. A 1000 px width gives a height of 563 px after rounding to the nearest pixel, so the ratio is approximate.</p>
+<p>Changing a landscape image to a portrait frame without distortion requires cropping or adding space around the image. This calculator finds proportional sizes; it does not crop or edit files.</p>
+<p><a href="./compress-image-to-kb.html">Compress an image to a target file size</a> · <a href="./#tools">Browse all tools</a></p></section></main>
+<footer><span>ToolKitz · Free browser tools</span></footer></body></html>

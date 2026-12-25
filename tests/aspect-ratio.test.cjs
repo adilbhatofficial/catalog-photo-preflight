@@ -1,0 +1,10 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {aspectRatio} = require("../docs/aspect-ratio-calculator.js");
+test("16:9 downscale by width", () => assert.deepEqual(aspectRatio(1920,1080,"width",1280),{ratio:"16:9",width:1280,height:720,approximate:false}));
+test("9:16 downscale by height", () => assert.deepEqual(aspectRatio(1080,1920,"height",1280),{ratio:"9:16",width:720,height:1280,approximate:false}));
+test("1:1 upscale", () => assert.equal(aspectRatio(500,500,"height",1000).width,1000));
+test("half-pixel rounding is disclosed", () => assert.deepEqual(aspectRatio(1920,1080,"width",1000),{ratio:"16:9",width:1000,height:563,approximate:true}));
+test("a matching dimension below half a pixel is rejected", () => assert.throws(() => aspectRatio(100,1,"width",1), /0 px/));
+test("bad input is rejected", () => { for (const n of [0,-5,NaN,1000001,1.5]) assert.throws(() => aspectRatio(n,1080,"width",1),RangeError); });
+test("unsupported target side is rejected", () => assert.throws(() => aspectRatio(1920,1080,"depth",100),RangeError));
